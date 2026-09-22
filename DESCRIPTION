@@ -29,6 +29,7 @@ Suggests:
     ggraph,
     ggplot2,
     jsonlite,
+    yaml,
     testthat (>= 3.0.0),
     knitr,
     rmarkdown,

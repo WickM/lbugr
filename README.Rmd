@@ -33,6 +33,7 @@ The primary goal of `lbugr` is to provide an idiomatic R experience for:
 - Executing Cypher queries.
 - Loading data from and retrieving results into R data frames and tibbles.
 - Converting graph query results directly into R-native graph objects like `igraph` and `tidygraph`.
+- Interactively exploring the graph of a connection in a local Shiny app (graph viewer).
 
 ## Installation
 
@@ -158,6 +159,29 @@ lb_get_column_data_types(query_result)
 # Get the full schema as a named list
 lb_get_schema(query_result)
 ```
+
+## Interactive Graph Viewer
+
+`graph_viewer()` opens a local Shiny app for interactively exploring the graph
+of a LadybugDB connection: an interactive G6 force-layout graph (node /
+relationship type filters, N-hop focus), a paginated reactable table view,
+free read-only Cypher queries, and CSV/Excel/JSON/PNG exports. The app runs in
+the current R session and uses the given connection directly.
+
+![](vignettes/figures/graph-viewer-full.png)
+
+```{r, eval=FALSE}
+library(lbugr)
+
+con <- lb_connection(":memory:")
+lb_execute(con, "CREATE NODE TABLE User(name STRING, age INT64, PRIMARY KEY (name))")
+lb_execute(con, "CREATE (:User {name: 'Alice', age: 25})")
+
+graph_viewer(con)
+```
+
+See the `graph-viewer` vignette (`vignette("graph-viewer", package = "lbugr")`)
+for details.
 
 ## Learning and Getting Help
 

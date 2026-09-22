@@ -692,19 +692,23 @@ graph_module_server <- function(id, conn, page_size = 300L, load_step = 300L) {
       )
       #g <- g6_layout(g, antv_dagre_layout(rankdir = "LR"))
       g <- g6_layout(g, d3_force_layout())
+      # Brand colors from brand.yaml: canvas background + edge lines/labels.
+      # Node FILL is set per-node in to_g6_nodes() (brand palette via
+      # rows_to_graph()); per-node style overrides these element options.
+      brand_graph <- viewer_brand_tokens()$graph
       g <- g6_options(g,
         #autoFit = auto_fit_config(type = "view", when = "always", direction = "both"),
         zoomRange = c(0.0001, 10),
         animation = FALSE,
         autoFit = "view",
         padding = 20,
-        node = list(
-          style = list(size = 4),
-          palette = list(
-            type = "group",
-            field = "cluster"
-          )
-      ))
+        background = brand_graph$canvas,
+        node = list(style = list(size = 4)),
+        edge = list(style = list(
+          stroke = brand_graph$edge_stroke,
+          labelFill = brand_graph$edge_label
+        ))
+      )
       g <- g6_behaviors(
         g,
         click_select(degree = 0, state = "selected"),
@@ -719,30 +723,34 @@ graph_module_server <- function(id, conn, page_size = 300L, load_step = 300L) {
     })
 
     output$table <- renderReactable({
+      # Dark theme from the brand tokens (reactable 0.4.x API: named CSS
+      # properties per *Style argument). Applied to every table state.
+      rt_theme <- brand_reactable_theme()
       if (!is.null(query_df())) {
-        return(reactable(query_df(), defaultPageSize = 10))
+        return(reactable(query_df(), defaultPageSize = 10, theme = rt_theme))
       }
       vm <- visible_model()
       if (is.null(vm)) {
         return(reactable(data.frame(
           Hinweis = paste0(load_error_label(load_result$error), ".")
-        )))
+        ), theme = rt_theme))
       }
-      # Highlight the selected node's row in yellow. `selection()` is set by
-      # either a graph-node click or a table-node-row click, so either
-      # highlights the matching row. reactable 0.4.5 applies an R rowStyle
-      # function per 1-based row index at render time: return a named style
-      # list to color that row, NULL to leave it default. Depends on
-      # selection() so the highlight follows the focus (tradeoff: the table
+      # Highlight the selected node's row in the brand selection color.
+      # `selection()` is set by either a graph-node click or a table-node-row
+      # click, so either highlights the matching row. reactable 0.4.5 applies
+      # an R rowStyle function per 1-based row index at render time: return a
+      # named style list to color that row, NULL to leave it default. Depends
+      # on selection() so the highlight follows the focus (tradeoff: the table
       # re-renders on each focus click, resetting filter/pagination).
       sel_id <- selection()
       reactable(
         vm$table,
         defaultPageSize = 10,
         filterable = TRUE,
+        theme = rt_theme,
         rowStyle = function(index) {
           if (!is.null(sel_id) && identical(vm$table$id[[index]], sel_id)) {
-            list(backgroundColor = "yellow")
+            list(backgroundColor = viewer_brand_tokens()$colors$selection)
           } else {
             NULL
           }
@@ -882,6 +890,35 @@ graph_module_server <- function(id, conn, page_size = 300L, load_step = 300L) {
   })
 }
 
+# ---- brand theming -----------------------------------------------------------
+
+# Dark reactable theme from the brand tokens (brand.yaml). reactable 0.4.x API:
+# scalar colors (color/backgroundColor/borderColor/stripedColor/highlightColor)
+# plus named CSS-property lists per *Style argument.
+brand_reactable_theme <- function() {
+  t <- viewer_brand_tokens()$colors
+  reactable::reactableTheme(
+    color = t$text,
+    backgroundColor = t$background,
+    borderColor = t$border,
+    headerStyle = list(color = t$text, backgroundColor = t$surface),
+    stripedColor = t$surface,
+    highlightColor = t$hover_tint,
+    footerStyle = list(color = t$text, backgroundColor = t$surface),
+    inputStyle = list(
+      color = t$text, backgroundColor = t$surface,
+      border = paste0("1px solid ", t$border)
+    ),
+    filterInputStyle = list(
+      color = t$text, backgroundColor = t$surface,
+      border = paste0("1px solid ", t$border)
+    ),
+    pageButtonStyle = list(color = t$muted, backgroundColor = "transparent"),
+    pageButtonHoverStyle = list(color = t$text, backgroundColor = t$border),
+    pageButtonCurrentStyle = list(color = "#fff", backgroundColor = t$primary)
+  )
+}
+
 # ---- g6R builders -----------------------------------------------------------
 
 node_label_font_size <- function(node_size = 56L) {
@@ -893,6 +930,7 @@ to_g6_nodes <- function(nodes_df) {
   # Graph ist nicht konstruierbar; g6_nodes() (leer) wuerde hier crashen.
   if (nrow(nodes_df) == 0L) return(g6_nodes(g6_node(id = "__empty__")))
   node_size <- 56
+  brand_graph <- viewer_brand_tokens()$graph
   do.call(g6_nodes, lapply(seq_len(nrow(nodes_df)), function(i) {
     g6_node(
       id = nodes_df$id[i],
@@ -901,6 +939,9 @@ to_g6_nodes <- function(nodes_df) {
         size = node_size,
         fill = nodes_df$color[i],
         labelText = nodes_df$label[i],
+        # Label sits on the dark canvas: brand label color, not G6's default
+        # black.
+        labelFill = brand_graph$node_label,
         labelFontSize = node_label_font_size(node_size),
         labelMaxWidth = node_size + 16,
         labelWordWrap = TRUE

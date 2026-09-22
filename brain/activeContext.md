@@ -12,13 +12,15 @@ _Last updated: 2026-11-12. Current live state of the project — source of truth
 ## Current State (2026-09-22)
 
 - `main` — clean tree. Last commit: `docs(brain): closeout graph-viewer (merged, [x])`.
+- **Offener Branch `feature/graph-viewer-brand-e2e` (verifiziert + committed `c29fb13`, Merge/Review offen):** graph-viewer Folgearbeit — (a) Dark-Red-Branding via `inst/graph_viewer/brand.yaml` + `R/graph_viewer_brand.R`, (b) Vignette `vignettes/graph-viewer.Rmd` + Screenshots, (c) README-Update, (d) Node-Playwright-E2E (23/23) + `LBUGR_E2E`-getestetes testthat-Hook. Alles verifiziert (Playwright 23/23, E2E-Gate PASS, Full-Suite grün, Vignette/README rendern).
 - **Geschlossen 2026-09-22:** `feature/graph-viewer` — interactive Shiny graph viewer, exportierte `graph_viewer(conn, …)` (g6R + reactable + bslib, lokal nur). DESCRIPTION dev `0.1.1.9000`, 5 neue Suggests (shiny, bslib, reactable, openxlsx, rlang). Verifiziert: testthat grün, R CMD check 0 Errors, Tarball DC8, Entry-Point-Sanity; DC9 via User-Approval.
-- No open work on `main`.
+- No other open work on `main`.
 
 ## Open Branches / Pending Decisions
 
 | Branch | Last activity | Content | Status |
 |---|---|---|---|
+| `feature/graph-viewer-brand-e2e` | 2026-09-22 | Viewer-Branding + Vignette + README + Node-Playwright-E2E | Verifiziert, Commit + Merge offen |
 | `feature/json-extension-check` | 2026-08-25 (1 commit ahead) | Gracefully handle missing Ladybug JSON extension | Unmerged |
 | `rust-backend` | 2026-07-17 (2 commits ahead) | Migrate backend from Python/reticulate to Rust (`lbug` crate) | **Abgelehnt 2026-11-12.** Grund: Ladybug nutzt die falsche Toolchain — Rust-Migration setzt am falschen Backend an. Branch eingefroren (nicht gemergt, nicht gelöscht). |
 

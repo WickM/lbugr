@@ -27,7 +27,8 @@ The primary goal of `lbugr` is to provide an idiomatic R experience
 for: - Creating and managing Ladybug database instances. - Executing
 Cypher queries. - Loading data from and retrieving results into R data
 frames and tibbles. - Converting graph query results directly into
-R-native graph objects like `igraph` and `tidygraph`.
+R-native graph objects like `igraph` and `tidygraph`. - Interactively
+exploring the graph of a connection in a local Shiny app (graph viewer).
 
 ## Installation
 
@@ -141,9 +142,9 @@ graph_result <- lb_execute(con, "MATCH (a:Person)-[k:Knows]->(b:Person) RETURN a
 # a) Convert to an igraph object
 g_igraph <- as_igraph(graph_result)
 print(g_igraph)
-#> IGRAPH 92733d3 DN-- 3 2 -- 
+#> IGRAPH 45bee28 DN-- 3 2 -- 
 #> + attr: name (v/c), label (v/l), age (v/l)
-#> + edges from 92733d3 (vertex names):
+#> + edges from 45bee28 (vertex names):
 #> [1] Person:Alice->Person:Bob   Person:Bob  ->Person:Carol
 plot(g_igraph,
      vertex.color = "#dc2626",
@@ -204,6 +205,30 @@ Plot of the graph structure created from Ladybug query results.
 </p>
 
 </div>
+
+## Interactive Graph Viewer
+
+`graph_viewer()` opens a local Shiny app for interactively exploring the
+graph of a LadybugDB connection: an interactive G6 force-layout graph
+(node / relationship type filters, N-hop focus), a paginated reactable
+table view, free read-only Cypher queries, and CSV/Excel/JSON/PNG
+exports. The app runs in the current R session and uses the given
+connection directly.
+
+![](vignettes/figures/graph-viewer-full.png)
+
+``` r
+library(lbugr)
+
+con <- lb_connection(":memory:")
+lb_execute(con, "CREATE NODE TABLE User(name STRING, age INT64, PRIMARY KEY (name))")
+lb_execute(con, "CREATE (:User {name: 'Alice', age: 25})")
+
+graph_viewer(con)
+```
+
+See the `graph-viewer` vignette
+(`vignette("graph-viewer", package = "lbugr")`) for details.
 
 ## Learning and Getting Help
 

@@ -1,0 +1,85 @@
+---
+title: "Interactive Graph Viewer"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interactive Graph Viewer}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+header-includes:
+  - |
+    ```{=html}
+    <style>
+      body { background-color: #030712; color: #f3f4f6; }
+      h1, h2, h3 { color: #f3f4f6; }
+      h1 { background: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #b91c1c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+      a { color: #ef4444; }
+      a:hover { color: #dc2626; }
+      code { background-color: #111827; color: #9ca3af; border: 1px solid #1f2937; }
+      pre { background-color: #111827; color: #9ca3af; border: 1px solid #1f2937; }
+      table { border-color: #1f2937; }
+      th { background-color: #111827; color: #f3f4f6; border-color: #1f2937; }
+      td { border-color: #1f2937; }
+      blockquote { border-left-color: #dc2626; background-color: rgba(220, 38, 38, 0.1); }
+    </style>
+    ```
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Introduction
+
+`graph_viewer()` opens a local Shiny app for interactively exploring the graph
+of a LadybugDB connection: an interactive G6 force-layout graph, a paginated
+table view, free Cypher queries, and CSV/Excel/JSON/PNG exports. The app runs
+in the current R session and uses the given connection directly (no separate
+process, no HTTP backend).
+
+![](figures/graph-viewer-full.png){width=90%}
+
+The full view: schema-driven graph with node type and relationship type
+filters, N-hop focus, and a reactable asset table with exports.
+
+## Usage
+
+```{r, eval=FALSE}
+library(lbugr)
+
+conn <- lb_connection(":memory:")
+lb_execute(conn, "CREATE NODE TABLE User(name STRING, age INT64, PRIMARY KEY (name))")
+lb_execute(conn, "CREATE (:User {name: 'Alice', age: 25})")
+
+graph_viewer(conn)
+```
+
+`graph_viewer(conn, port = NULL, host = "127.0.0.1", launch_browser =
+interactive(), page_size = 300L, load_step = 300L, ...)` — the graph renders
+`page_size` nodes initially and the "Load more" button adds `load_step`.
+
+## Interacting with the graph
+
+- **Node selection:** clicking a node shows its asset details and focuses the
+  graph on its N-hop neighborhood (undirected, center-inclusive).
+- **Focus:** the N-hop focus shrinks the graph to the neighborhood;
+  "Back to initial graph" restores the schema-driven view.
+- **Filters:** node type and relationship type filters; emptying the node
+  filter removes the graph and restoring it re-renders.
+- **Free Cypher:** read-only queries. Graph-capable results (nodes and
+  relationships) replace the graph; any other result replaces the main table.
+  Write operations (`CREATE`, `DROP`, `DELETE`, `ALTER`, `DETACH`, `MERGE`)
+  are blocked client-side.
+
+![](figures/graph-viewer-focus.png){width=90%}
+
+The focused view after clicking a node: the graph shrinks to its 2-hop
+neighborhood (7 of 20 nodes) and the table highlights the selected asset.
+
+## Requirements
+
+`graph_viewer()` requires the suggested packages `shiny`, `bslib`, `g6R`,
+`reactable`, `openxlsx`, `jsonlite`, `rlang`, and `yaml`. It fails with a
+message naming any missing package.

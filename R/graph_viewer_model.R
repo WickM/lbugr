@@ -17,6 +17,9 @@ node_palette <- c(
 #' @param rows List of row lists (`viewer_run_query()$results`), each with
 #'   `type`, `id`, `label`, `source`, `target` (NULL where not applicable).
 #' @param schema_map Output of `parse_schema()` (rel type -> from/to tables).
+#' @param palette Optional per-node-type fill colors. `NULL` (default) uses the
+#'   brand palette from `brand.yaml` (see `viewer_brand_tokens()`), falling
+#'   back to the built-in `node_palette` constant.
 #' @return `list(nodes = <data.frame id,label,type,color>,
 #'   edges = <data.frame id,source,target,rel_type>,
 #'   table = <data.frame kind,type,id,label,source,target>)`.
@@ -24,12 +27,20 @@ node_palette <- c(
 #' table: nodes then edges by id, type colors by sorted type) — the backend
 #' does not guarantee row order, and the g6R layout must be reproducible.
 #' @keywords internal
-rows_to_graph <- function(rows, schema_map) {
+rows_to_graph <- function(rows, schema_map, palette = NULL) {
   if (!is.list(rows)) {
     rlang::abort("rows must be a list of row lists (viewer_run_query()$results).")
   }
   if (length(rows) == 0L) {
     return(empty_graph())
+  }
+  # Per-node-type fills: brand tokens (brand.yaml) by default, the package
+  # constant as last-resort fallback. `palette` overrides both (tests).
+  if (is.null(palette)) {
+    brand_p <- tryCatch(
+      viewer_brand_tokens()$graph$node_palette, error = function(e) NULL
+    )
+    palette <- if (length(brand_p) > 0L) brand_p else node_palette
   }
 
   df <- data.frame(

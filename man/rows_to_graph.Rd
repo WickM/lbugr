@@ -4,13 +4,17 @@
 \alias{rows_to_graph}
 \title{Build graph data + table rows from uniform query rows.}
 \usage{
-rows_to_graph(rows, schema_map)
+rows_to_graph(rows, schema_map, palette = NULL)
 }
 \arguments{
 \item{rows}{List of row lists (\code{viewer_run_query()$results}), each with
 \code{type}, \code{id}, \code{label}, \code{source}, \code{target} (NULL where not applicable).}
 
 \item{schema_map}{Output of \code{parse_schema()} (rel type -> from/to tables).}
+
+\item{palette}{Optional per-node-type fill colors. \code{NULL} (default) uses the
+brand palette from \code{brand.yaml} (see \code{viewer_brand_tokens()}), falling
+back to the built-in \code{node_palette} constant.}
 }
 \value{
 \verb{list(nodes = <data.frame id,label,type,color>, edges = <data.frame id,source,target,rel_type>, table = <data.frame kind,type,id,label,source,target>)}.

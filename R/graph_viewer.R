@@ -7,7 +7,7 @@
 
 # App dependency packages (Suggests), in dependency-check order.
 .app_dep_packages <- c("shiny", "bslib", "g6R", "reactable",
-                       "openxlsx", "jsonlite", "rlang")
+                       "openxlsx", "jsonlite", "rlang", "yaml")
 
 #' Launch the interactive graph viewer
 #'

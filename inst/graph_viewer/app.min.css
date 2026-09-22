@@ -1,1 +1,167 @@
-body{margin:0}
+/* lbugr graph viewer — brand stylesheet.
+   Colors come from the :root custom properties that R/graph_viewer_brand.R
+   injects from inst/graph_viewer/brand.yaml (viewer_brand_css_vars()).
+   Keep this file free of hardcoded brand values: var(--lb-*) references only
+   (neutrals like #fff / transparent and color-mix() derivations are OK). */
+
+html, body {
+  background-color: var(--lb-bg) !important;
+  color: var(--lb-text);
+  font-family: var(--lb-font);
+}
+
+/* ---- page header ------------------------------------------------------ */
+.lbugr-header {
+  padding: 0.75rem 0 0.5rem;
+}
+.lbugr-header-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--lb-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---- bslib cards ------------------------------------------------------- */
+.bslib-card {
+  background-color: var(--lb-surface) !important;
+  border: 1px solid var(--lb-border) !important;
+}
+.bslib-card-header {
+  border-bottom: 1px solid var(--lb-border) !important;
+  color: var(--lb-text);
+}
+
+/* ---- sidebar ----------------------------------------------------------- */
+/* bslib 0.11 layout_sidebar: <aside class="sidebar"> inside
+   .bslib-sidebar-layout. Both selectors for version tolerance. */
+.sidebar,
+.bslib-sidebar {
+  background-color: var(--lb-surface);
+  border-right: 1px solid var(--lb-border);
+}
+.sidebar h4,
+.bslib-sidebar h4 {
+  color: var(--lb-primary-light);
+  font-size: 1rem;
+}
+
+/* ---- selectize (shiny multi-selects are JS-built; .form-select does not
+      exist in the initial DOM) --------------------------------------------- */
+.selectize-input,
+.selectize-control.single .selectize-input,
+.selectize-control.multi .selectize-input {
+  background-color: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+.selectize-input.focus,
+.selectize-control.single .selectize-input.focus,
+.selectize-control.multi .selectize-input.focus {
+  border-color: var(--lb-primary);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--lb-primary) 25%, transparent);
+}
+.selectize-input .item {
+  background-color: var(--lb-border);
+  color: var(--lb-text);
+  border-color: var(--lb-primary-dark);
+}
+.selectize-dropdown {
+  background-color: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+.selectize-dropdown .option {
+  color: var(--lb-text);
+}
+.selectize-dropdown .option.active {
+  background-color: var(--lb-border);
+}
+.selectize-dropdown .option.selected {
+  background-color: color-mix(in srgb, var(--lb-primary) 25%, var(--lb-surface));
+}
+
+/* ---- value box ---------------------------------------------------------- */
+.value-box {
+  background-color: var(--lb-surface) !important;
+  border: 1px solid var(--lb-border) !important;
+  color: var(--lb-text) !important;
+}
+.value-box .value-box-title { color: var(--lb-muted); }
+.value-box .value-box-value { color: var(--lb-text); }
+
+/* ---- forms -------------------------------------------------------------- */
+.form-select,
+.form-control {
+  background-color: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+.form-select:focus,
+.form-control:focus {
+  background-color: var(--lb-surface);
+  border-color: var(--lb-primary);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--lb-primary) 25%, transparent);
+  color: var(--lb-text);
+}
+.form-label { color: var(--lb-text); }
+.text-body-secondary { color: var(--lb-muted) !important; }
+
+/* ---- buttons ------------------------------------------------------------- */
+.btn-primary {
+  --bs-btn-bg: var(--lb-primary);
+  --bs-btn-border-color: var(--lb-primary);
+  --bs-btn-hover-bg: var(--lb-primary-light);
+  --bs-btn-hover-border-color: var(--lb-primary-light);
+  --bs-btn-active-bg: var(--lb-primary-dark);
+  --bs-btn-active-border-color: var(--lb-primary-dark);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--lb-primary-light);
+  --bs-btn-border-color: var(--lb-primary);
+  --bs-btn-hover-bg: var(--lb-primary);
+  --bs-btn-hover-border-color: var(--lb-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--lb-primary-dark);
+  --bs-btn-active-border-color: var(--lb-primary-dark);
+  --bs-btn-active-color: #fff;
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--lb-muted);
+  --bs-btn-border-color: var(--lb-border);
+  --bs-btn-hover-bg: var(--lb-border);
+  --bs-btn-hover-border-color: var(--lb-muted);
+  --bs-btn-hover-color: var(--lb-text);
+  --bs-btn-active-bg: var(--lb-border);
+  --bs-btn-active-color: var(--lb-text);
+}
+
+/* ---- alerts --------------------------------------------------------------- */
+.alert {
+  color: var(--lb-text);
+  border-color: var(--lb-border);
+}
+.alert-info {
+  background-color: color-mix(in srgb, var(--lb-muted) 12%, var(--lb-surface));
+}
+.alert-danger {
+  background-color: color-mix(in srgb, var(--lb-primary) 20%, var(--lb-surface));
+}
+
+/* ---- reactable (fallbacks; the primary theming is reactableTheme() in the
+      view module) ----------------------------------------------------------- */
+.reactable-wrapper { background: transparent; }
+.reactable-wrapper input,
+.reactable-wrapper select {
+  background-color: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+/* ---- g6 canvas container --------------------------------------------------- */
+#g6graph {
+  background-color: var(--lb-canvas);
+}

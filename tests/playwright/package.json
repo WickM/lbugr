@@ -1,0 +1,14 @@
+{
+  "name": "lbugr-graph-viewer-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright E2E for the lbugr graph viewer (local Shiny app + in-memory LadybugDB fixture; GPO host: system Chrome via channel, no bundled browser)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed --slow-mo=500",
+    "test:debug": "playwright test --debug"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}

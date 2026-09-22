@@ -1,0 +1,43 @@
+# lbugr graph viewer — brand tokens.
+#
+# Single source of truth for the app's visual identity. R/graph_viewer_brand.R
+# loads this file (viewer_brand_tokens()) and:
+#   * injects the colors into the app as CSS custom properties (--lb-*), which
+#     inst/graph_viewer/app.min.css references (no hardcoded colors there);
+#   * feeds the g6R canvas / edge / label colors and the reactable theme;
+#   * provides the per-node-type node palette (graph.node_palette).
+#
+# Palette: the lbugr README / vignette dark theme (Tailwind gray-950..400 plus
+# red-600/500/700). Edit the values here to re-skin the app; malformed or
+# missing files fall back to the built-in defaults (same values).
+name: lbugr
+colors:
+  background: "#030712"          # page background (gray-950)
+  surface: "#111827"             # cards, table rows, form controls (gray-900)
+  border: "#1f2937"              # card / control borders (gray-800)
+  text: "#f3f4f6"                # primary text (gray-100)
+  muted: "#9ca3af"               # secondary text (gray-400)
+  primary: "#dc2626"             # red-600
+  primary_light: "#ef4444"       # red-500
+  primary_dark: "#b91c1c"        # red-700
+  selection: "#facc15"           # selected node / row highlight (yellow-400)
+  hover_tint: "rgba(220, 38, 38, 0.15)"   # ~15% primary over surface
+gradient: "linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #b91c1c 100%)"
+font_family: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+graph:
+  canvas: "#030712"              # g6 canvas background
+  node_label: "#f3f4f6"          # g6 node label text
+  edge_stroke: "#9ca3af"         # g6 edge line
+  edge_label: "#9ca3af"          # g6 relationship label text
+  # Per-node-type fills, assigned by sorted node type (see rows_to_graph()).
+  node_palette:
+    - "#dc2626"
+    - "#f97316"
+    - "#eab308"
+    - "#22c55e"
+    - "#06b6d4"
+    - "#6366f1"
+    - "#a855f7"
+    - "#ec4899"
+    - "#14b8a6"
+    - "#78716c"

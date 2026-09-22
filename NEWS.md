@@ -1,11 +1,16 @@
 # lbugr (development version)
 
+* `graph_viewer()` is now branded: the app skin (dark/red, matching the README
+  and vignettes) is driven by `inst/graph_viewer/brand.yaml`. Edit that file
+  to re-skin the app; a missing or malformed file falls back to built-in
+  defaults. Requires the suggested package `yaml`.
+
 * New `graph_viewer()`: an interactive local Shiny app (g6R graph + reactable
   table) to explore a `lb_connection()` database — node/relationship type
   filters, N-hop focus subgraph, pagination, free Cypher queries with
   graph-capable and table fallback, and CSV/Excel/JSON/PNG exports.
   Requires suggested packages: `shiny`, `bslib`, `g6R`, `reactable`,
-  `openxlsx`, `jsonlite`, `rlang`.
+  `openxlsx`, `jsonlite`, `rlang`, `yaml`.
 
 # lbugr 0.1.0
 

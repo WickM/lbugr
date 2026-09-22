@@ -8,3 +8,13 @@ debug_test.R
 docs/
 AGENTS.md
 .Renviron
+
+# E2E (Node-Playwright)
+tests/playwright/node_modules/
+tests/playwright/test-results/
+
+# Scratch
+tmp/
+tmp_*.txt
+tmp_*.R
+tmp_*.sh
